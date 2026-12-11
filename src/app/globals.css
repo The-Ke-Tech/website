@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+:root { --bg: #050816; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: #e2e8f0;
+  background-image:
+    linear-gradient(rgba(99,102,241,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,.06) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
+
+.grad-text {
+  background-image: linear-gradient(90deg, #38bdf8, #6366f1 50%, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-bg { background-image: linear-gradient(135deg, #0ea5e9, #4f46e5 55%, #9333ea); }
+.glass {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(148,163,184,.15);
+  backdrop-filter: blur(14px);
+}
+.glow:hover { box-shadow: 0 0 32px rgba(99,102,241,.45); border-color: rgba(129,140,248,.5); }
+
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-24px) } }
+.blob { position: fixed; border-radius: 9999px; filter: blur(110px); opacity: .35; z-index: -1; animation: float 12s ease-in-out infinite; }

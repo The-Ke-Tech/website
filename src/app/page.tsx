@@ -1,69 +1,96 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import ContactForm from "@/components/ContactForm";
+
+const skills = [
+  "Java", "Python / Django", "React.js", "Next.js", "TypeScript", "Flutter",
+  "Firebase", "MongoDB", "Data Analysis", "System Design", "Networking", "IT Support",
+];
+
+const projects = [
+  { title: "My Deliveries", desc: "Final-year software development project: a delivery management system.", tag: "Software Project" },
+  { title: "Right Path Schools Website", desc: "Client website built with Next.js, TypeScript and Tailwind, including virtual science labs.", tag: "Next.js" },
+  { title: "More in my portfolio", desc: "Web apps, mobile apps and systems I have built as a freelance developer.", tag: "Portfolio", href: "https://bensonke.vercel.app" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-6">
+        {/* HERO */}
+        <section id="home" className="flex min-h-screen flex-col justify-center pt-24">
+          <p className="mb-4 font-mono text-sky-400">&gt; hello_world();</p>
+          <h1 className="text-5xl font-extrabold leading-tight md:text-7xl">
+            Hi, I&apos;m <span className="grad-text">Benson Okoth</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-2xl text-lg text-slate-300">
+            Software developer, data analyst and IT specialist based in Nairobi. I build web apps,
+            mobile apps and reliable systems.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a href="https://bensonke.vercel.app" target="_blank" rel="noopener noreferrer" className="grad-bg glow rounded-full px-8 py-3 font-semibold text-white transition">
+              View Portfolio
+            </a>
+            <a href="#contact" className="glass glow rounded-full px-8 py-3 font-semibold text-slate-100 transition">
+              Contact Me
+            </a>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="py-24">
+          <h2 className="mb-6 text-3xl font-bold"><span className="grad-text">About</span> Me</h2>
+          <div className="glass rounded-2xl p-8 text-slate-300 leading-relaxed">
+            I hold a BSc in Information Technology from Kaimosi Friends University and have worked as a
+            freelance web and software developer since 2022. Beyond development, I handle IT support,
+            hardware and software troubleshooting, and networking, so I can take a system from idea to
+            running in the real world.
+          </div>
+        </section>
+
+        {/* SKILLS */}
+        <section id="skills" className="py-24">
+          <h2 className="mb-8 text-3xl font-bold">Tech <span className="grad-text">Stack</span></h2>
+          <div className="flex flex-wrap gap-3">
+            {skills.map((s) => (
+              <span key={s} className="glass glow rounded-full px-5 py-2 font-mono text-sm text-sky-200 transition">
+                {s}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* PROJECTS */}
+        <section id="projects" className="py-24">
+          <h2 className="mb-8 text-3xl font-bold">Featured <span className="grad-text">Projects</span></h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {projects.map((p) => {
+              const card = (
+                <div className="glass glow h-full rounded-2xl p-6 transition hover:-translate-y-1">
+                  <span className="font-mono text-xs text-purple-300">{p.tag}</span>
+                  <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
+                  <p className="mt-3 text-sm text-slate-400">{p.desc}</p>
+                </div>
+              );
+              return p.href ? (
+                <a key={p.title} href={p.href} target="_blank" rel="noopener noreferrer">{card}</a>
+              ) : (
+                <div key={p.title}>{card}</div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="py-24">
+          <h2 className="mb-8 text-center text-3xl font-bold">Get in <span className="grad-text">Touch</span></h2>
+          <ContactForm />
+        </section>
       </main>
-    </div>
+
+      <footer className="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
+        © 2026 Benson Okoth. Built with Next.js, TypeScript and MongoDB.
+      </footer>
+    </>
   );
 }
